@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>F2C | Fresh from Producers</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="#" onclick="showPage('home')">🌱 F2C</a>
+    <div class="search"><input id="searchInput" placeholder="Search vegetables, fish, meat..."><button onclick="searchProducts()">Search</button></div>
+    <nav>
+      <button class="nav-btn" onclick="showPage('home')">Home</button>
+      <button class="nav-btn" onclick="showPage('orders')">My Orders</button>
+      <button class="nav-btn" onclick="showPage('seller')">Sell with us</button>
+      <button class="cart-nav" onclick="showPage('cart')">🛒 Cart <span id="cartCount">0</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="homePage" class="page">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">FRESH • LOCAL • DIRECT</p>
+          <h1>Good food, straight<br>from the source.</h1>
+          <p>Shop fresh vegetables, fruits, fish and meat directly from local producers.</p>
+          <button class="primary" onclick="document.getElementById('productsSection').scrollIntoView({behavior:'smooth'})">Shop now</button>
+        </div>
+        <div class="hero-art">🥬 🥕 🐟 🍗</div>
+      </section>
+
+      <section class="section">
+        <div class="section-head"><div><p class="eyebrow">EXPLORE</p><h2>Shop by category</h2></div></div>
+        <div class="categories">
+          <button class="category active" onclick="filterCategory('All',this)"><span>🛍️</span>All products</button>
+          <button class="category" onclick="filterCategory('Vegetables',this)"><span>🥦</span>Vegetables</button>
+          <button class="category" onclick="filterCategory('Fruits',this)"><span>🍎</span>Fruits</button>
+          <button class="category" onclick="filterCategory('Fish & Seafood',this)"><span>🐟</span>Fish & Seafood</button>
+          <button class="category" onclick="filterCategory('Meat & Poultry',this)"><span>🍗</span>Meat & Poultry</button>
+        </div>
+      </section>
+
+      <section class="section" id="productsSection">
+        <div class="section-head"><div><p class="eyebrow">FRESH PICKS</p><h2 id="productHeading">Popular products</h2></div><span class="muted">Direct from local sellers</span></div>
+        <div id="productGrid" class="product-grid"></div>
+      </section>
+      <section class="why">
+        <h2>Why shop with F2C?</h2>
+        <div class="why-grid">
+          <div>🌾<h3>Direct sourcing</h3><p>Buy directly from farmers, fishermen and local meat producers.</p></div>
+          <div>🧺<h3>Fresh choices</h3><p>See product details, seller information and availability.</p></div>
+          <div>🤝<h3>Fair value</h3><p>Transparent prices without unnecessary middlemen.</p></div>
+        </div>
+      </section>
+    </section>
+
+    <section id="cartPage" class="page hidden">
+      <div class="page-title"><p class="eyebrow">YOUR BASKET</p><h1>Shopping cart</h1></div>
+      <div class="cart-layout"><div id="cartItems" class="cart-items"></div><aside id="cartSummary" class="summary"></aside></div>
+    </section>
+
+    <section id="checkoutPage" class="page hidden">
+      <div class="page-title"><p class="eyebrow">ALMOST THERE</p><h1>Checkout</h1></div>
+      <form id="checkoutForm" class="checkout-layout">
+        <div class="panel">
+          <h2>Delivery details</h2>
+          <label>Full name<input required name="name" placeholder="Your name"></label>
+          <label>Mobile number<input required name="phone" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number"></label>
+          <label>Delivery address<textarea required name="address" rows="4" placeholder="Door no, street, area, city, pincode"></textarea></label>
+          <label>Payment method<select name="payment"><option>Cash on Delivery</option><option>UPI (demo)</option></select></label>
+          <button class="primary full" type="submit">Place order</button>
+        </div>
+        <div id="checkoutSummary" class="summary"></div>
+      </form>
+    </section>
+
+    <section id="successPage" class="page hidden">
+      <div class="success panel"><div class="success-icon">✓</div><h1>Order placed!</h1><p>Your demo order has been saved. Sellers can view their respective items in the seller order panel.</p><button class="primary" onclick="showPage('orders')">View my orders</button></div>
+    </section>
+
+    <section id="ordersPage" class="page hidden">
+      <div class="page-title"><p class="eyebrow">ORDER HISTORY</p><h1>My orders</h1></div>
+      <div id="ordersList"></div>
+    </section>
+
+    <section id="sellerPage" class="page hidden">
+      <div class="page-title"><p class="eyebrow">SELL DIRECTLY</p><h1>Seller dashboard</h1><p class="muted">Demo dashboard for farmers, fishermen and meat producers.</p></div>
+      <div class="seller-layout">
+        <form id="productForm" class="panel">
+          <h2>Add a product</h2>
+          <label>Seller name<input required name="seller" placeholder="Your name / farm name"></label>
+          <label>Seller type<select name="sellerType"><option>Farmer</option><option>Fisherman</option><option>Meat seller</option></select></label>
+          <label>Product name<input required name="name" placeholder="e.g. Fresh tomato"></label>
+          <label>Category<select name="category"><option>Vegetables</option><option>Fruits</option><option>Fish & Seafood</option><option>Meat & Poultry</option></select></label>
+          <label>Price (₹ per kg)<input required type="number" min="1" name="price" placeholder="Price"></label>
+          <label>Available quantity (kg)<input required type="number" min="0.1" step="0.1" name="stock" placeholder="Quantity"></label>
+          <label>Location<input required name="location" placeholder="Village / town"></label>
+          <label>Product image URL (optional)<input name="image" placeholder="https://..."></label>
+          <button class="primary full" type="submit">Add product</button>
+        </form>
+        <div class="panel"><h2>Seller orders</h2><p class="muted">Orders containing your products appear here. This demo uses browser LocalStorage.</p><div id="sellerOrders"></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><strong>🌱 F2C</strong><p>Fresh products, directly from producers to consumers.</p><small>Student project demo • No real payments or delivery integration</small></footer>
+  <script src="app.js"></script>
+</body>
+</html>
